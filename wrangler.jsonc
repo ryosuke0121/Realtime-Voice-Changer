@@ -1,0 +1,18 @@
+{
+  "name": "realtime-voice-changer",
+  "main": "./dist-worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": {
+    "command": "npm run build && npx wrangler@4.177.0 pages functions build --outdir=dist-worker"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  }
+}
